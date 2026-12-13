@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "Please cite this preprint if you use its results."
+title: "High-Dimensional Orbifold Campana–Vojta Inequalities, Strong Orbifold Bombieri–Lang, and Exact Computability of the Intrinsic Exceptional Locus"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: qianpeng@student.unimelb.edu.au
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+version: "1.0.0"
+date-released: "2026-12-13"
+license: CC-BY-4.0
+keywords:
+  - Campana points
+  - orbifold pairs
+  - Vojta's conjecture
+  - strong Bombieri–Lang
+  - intrinsic exceptional locus
+  - logarithmic Witt jets
+  - log bigness
+  - finitely generated fields
+preferred-citation:
+  type: article
+  title: "High-Dimensional Orbifold Campana–Vojta Inequalities, Strong Orbifold Bombieri–Lang, and Exact Computability of the Intrinsic Exceptional Locus"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+      email: qianpeng@student.unimelb.edu.au
+  year: 2026
+  date-published: "2026-12-13"
+  version: "1.0.0"
+  notes: "Preprint"

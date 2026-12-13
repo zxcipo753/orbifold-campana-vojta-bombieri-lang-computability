@@ -1,0 +1,24 @@
+{
+  "title": "High-Dimensional Orbifold Campana–Vojta Inequalities, Strong Orbifold Bombieri–Lang, and Exact Computability of the Intrinsic Exceptional Locus",
+  "creators": [
+    {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669"},
+    {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485"}
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-13",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "description": "<p>For smooth projective orbifold pairs of log general type with simple normal crossings, we study componentwise and weak contact conditions with rational or least integral induced multiplicities. Using logarithmic Witt jets and high-index projection, we prove that the union of positive-dimensional subvarieties of non-big induced log canonical class is proper and closed and commutes with algebraically closed extension. Outside this union and the marks, admissible maps satisfy a uniform geometric slope inequality.</p><p>Computing the intrinsic exceptional locus in dimensions at most n is uniformly Turing equivalent to deciding log bigness in positive dimensions below n. A double cover with ample log canonical class gives the converse in one oracle call. Log birationality yields exact algorithms in each fixed dimension for rounded multiplicities and, with bounded denominators, for rational multiplicities.</p><p>From the effective truncated Vojta inequality we derive a bounded-degree height estimate on the same open with coefficient one on the logarithmic root discriminant and a truncated defect for failed contacts. Over every fixed finitely generated field of characteristic zero, points passing the height-one tests of a fixed model, including horizontal primes, are finite on this open. A separate relative truncated-height hypothesis yields a corresponding estimate over varying intermediate number fields.</p>",
+  "keywords": [
+    "Campana points",
+    "orbifold pairs",
+    "Vojta's conjecture",
+    "strong Bombieri–Lang",
+    "intrinsic exceptional locus",
+    "logarithmic Witt jets",
+    "log bigness",
+    "finitely generated fields"
+  ]
+}
