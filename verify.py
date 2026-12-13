@@ -117,7 +117,7 @@ def total(columns, k):
 
 
 def prep_cases(profile, alt):
-    """Check all small multiples at each node, with two searches for failure."""
+    """Stop at the first witness on failing nodes and exhaust the necessary range on terminal nodes."""
     table = Table()
     splits = 0
     leaves = 0
@@ -490,7 +490,7 @@ def geometry_cases(alt):
                  determinant([[t*t, -2*t, 1] for t in (a, b, c)]))
         require(value != 0, "tangent position")
         t1.add(a, b, c, value)
-    # Base a curve. Compute the square of the canonical class upstairs.
+    # Compare numerical intersection formulas without constructing a cover.
     for genus, degree, h in product(range(6), range(3, 10), range(3, 8)):
         if alt:
             # Adjunction on the two inverse sections and fibre degree.
@@ -501,7 +501,7 @@ def geometry_cases(alt):
             square = 2*(2*y*fiber_degree-degree*fiber_degree**2)
         else:
             square = 2*((h-2)**2*degree+2*(h-2)*(2*genus-2+degree))
-        require(square > 0, "ample surface")
+        require(square > 0, "positive canonical square")
         t2.add(genus, degree, h, square)
     return t1.end(), t2.end()
 
@@ -693,8 +693,11 @@ def controls(prof, power, deriv, face, moment, content, tower, relative):
         guard("vertical-derivation-p"+str(p), [((0, 0), 1)], deriv(p, 0, 1), [])
         guard("frobenius-kernel-p"+str(p), [], deriv(p, 1, p), [((1, p-1), 1)])
     guard("negative-shift", [((2, 2), 3)], deriv(5, 2, 3), [((1, 3), 2)])
-    guard("simplex-slack", 1, moment(2, 2, 1), Q(5, 4))
-    guard("simplex-variance", Q(35, 27), moment(2, 2, 2), 1)
+    mean = moment(2, 2, 1)
+    second_moment = moment(2, 2, 2)
+    guard("simplex-slack", 1, mean, Q(5, 4))
+    require(second_moment == Q(35, 27), "simplex second moment")
+    guard("simplex-variance", Q(8, 27), second_moment - mean**2, second_moment)
     guard("mass-of-simplex", 1, moment(4, 3, 0), Q(1, math.factorial(12)))
     guard("single-slot-second", Q(4, 3), moment(1, 1, 2), Q(1))
     def sample_face(bv, s, z, e=8):
@@ -738,18 +741,22 @@ def controls(prof, power, deriv, face, moment, content, tower, relative):
     guard("exact-tame-kill", -4, relative(5, 5), 0)
     guard("extra-base-index", -4, relative(2, 8), -1)
     guard("auxiliary-branch", 0, relative(1, 7), 6)
-    guard("jacobian-horizontal", -2, relative(3, 3), -3)
+    guard("jacobian-vertical-uncorrected", -2, relative(3, 3), 0)
     guard("zero-jacobian", 0, relative(1, 1), 1)
     guard("jacobian-crossing", 4, sum((2, 3))-1, sum((2, 3)))
     guard("scaled-denominator", 1, 3*2-5, 3*2-6)
     guard("positive-root-index", 4, 12 // math.gcd(12, 9), math.gcd(12, 9))
-    guard("inseparable-chart-pivot", forbidden_by_weight(3, 24, Q(1), 0),
-          bad_rank(chart_columns(3, 24, 1, 2), 3, Q(1), 0),
-          bad_rank(chart_columns(3, 24, 3, 2), 3, Q(1), 0))
+    separable = chart_columns(3, 24, 1, 2)
+    inseparable_rank = bad_rank(chart_columns(3, 24, 3, 2), 3, Q(1), 0)
+    require(inseparable_rank == 13, "inseparable pivot rank")
+    require(forbidden_by_weight(3, 24, Q(1), 0) == 45, "normal weight count")
+    require(bad_rank(separable, 3, Q(2, 3), 6) == 18, "fractional polar rank")
+    guard("inseparable-chart-pivot", 45, bad_rank(separable, 3, Q(1), 0),
+          inseparable_rank)
     guard("strict-weight-inequality", forbidden_by_weight(3, 24, Q(1), 9),
           bad_rank(chart_columns(3, 24, 2, 3), 3, Q(1), 9),
           bad_rank(chart_columns(3, 24, 2, 3), 3, Q(1), 8))
-    require(len(names) >= 60, "too few negative controls")
+    require(len(names) == 98, "negative control count")
     return sorted(names)
 
 

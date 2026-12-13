@@ -58,16 +58,20 @@ At a mark of multiplicity \(5/2\), order three is admissible even though
 a fifth root ramifies. Tangency of order two induces multiplicity \(5/4\)
 on a curve, or two if integral multiplicities are required. We study these distinctions
 on smooth projective pairs with simple normal crossings in arbitrary
-dimension. Using the Witt jet and projection estimates of OpenAI's papers
-on \(abc\) and Vojta's conjecture, we prove a uniform geometric slope bound
-away from the closed union of subvarieties of non-big induced log canonical
-class and the marks. Computing this locus is uniformly equivalent to deciding
+dimension. For pairs of log general type, the Witt jet and projection
+estimates of OpenAI's papers on \(abc\) and Vojta's conjecture give a
+uniform slope bound for admissible morphisms generically finite onto
+positive-dimensional images meeting the complement of the marks and the
+closed union of subvarieties of non-big induced log canonical class.
+Computing this locus is uniformly equivalent to deciding
 log bigness in lower dimension. We give exact algorithms in fixed coefficient
 and dimension regimes. From the effective truncated height inequality we
 deduce a bounded-degree estimate on the same open, with coefficient one on
 the logarithmic root discriminant and a truncated cost for failed contacts.
-Over each fixed finitely generated field of characteristic zero, points passing
-at the height-one primes of a fixed model form a finite set on this open.
+Over each fixed finitely generated field of characteristic zero, we use
+smooth labelled divisors with disjoint geometric components of equal
+discount within each label. Points passing the height-one tests of a
+fixed model form a finite set on this open.
 \end{abstract}
 
 \section{Introduction}
@@ -94,13 +98,12 @@ branches and resolution. Divisibility conditions of the kind arising in
 generalized Fermat equations \cite{Darmon} give a further, different
 restriction.
 
-We use a single scaled normal direction for all the marks met at a prime.
-The other directions record independent units. This permits a count of the
-obstructions to regularity of an entire jet polynomial and, crucially, a
-proof that the same regularity survives differentiation. A second use of
-simultaneous orders occurs in passing from a curve over a smaller field to
-the space of its sections. Here one must remove the common factor of the
-projective coordinates before measuring any contact.
+We use one scaled normal direction for all marks met at a prime.
+The other directions record independent units. This lets us count the
+obstructions to regularity of a jet polynomial and prove that regularity
+survives differentiation. Simultaneous orders also enter the passage
+from a curve to its space of sections, where we remove the common factor
+of the projective coordinates before measuring contact.
 
 \subsection*{Contact rules and induced boundaries}
 
@@ -125,7 +128,9 @@ The rounded rules are \(I_C=\iota\circ C\) and \(I_W=\iota\circ W\), where
 All four rules have value one at the zero column. Fix one of them, denoted
 by \(R\). A column \emph{passes} if \(R(a)=1\). Thus rounding the induced
 multiplicity leaves the point test unchanged. We call \(C\) componentwise
-or strong and \(W\) weak.
+or strong and \(W\) weak. For discounts \((0,1)\) and orders \((1,1)\)
+the weighted sum in \cite[Definition~1.1, Lemma~3.2 and Corollary~3.3]{AVA}
+is one, whereas the prohibition at the first mark gives \(W=0\).
 
 Let \(f:V\to X\) be a morphism from a smooth projective integral variety
 whose generic point maps off \(D\). Take snc marks \(T_j\) containing
@@ -148,11 +153,10 @@ discount \(R(a_j)\) and denote the boundary by \(B_g\). Define
                          K_V+B_g\ \text{not big}}}Y,\qquad
  E_R=D\cup\cE_R,\qquad U_R=X\setminus E_R .
 \]
-Unions here are unions of the underlying subvarieties, including their
-generic points. When closed they have the reduced structure. Section~2
-justifies the choice of model. In particular \(I_C\) can increase even the
-boundary of the identity model. We always assume bigness of the
-\emph{given} class \(P\) when invoking the following geometric conclusion.
+These unions include the generic points and carry the reduced structure
+when closed. Section~2 justifies the choice of model. Since \(I_C\) can
+increase even the boundary on the identity model, the bigness hypothesis
+refers to the \emph{given} class \(P\).
 
 \subsection*{Main results}
 
@@ -192,8 +196,9 @@ exact algorithm for the rounded rules, and for the rational rules with
 a fixed bound on the denominators.
 \end{mainthm}
 
-Over a number field \(K\) we assume geometric integrality and fix a model,
-a finite set \(S\) of exclusions including infinity, and height presentations.
+Over a number field \(K\) we assume geometric integrality and use the
+smooth labels of Section~9.1. Fix a model, a finite set \(S\) of
+exclusions including infinity, and height presentations.
 For \(x\) off \(D\) tested in a number field \(L\supseteq K(x)\), write
 \(a_w\) for its column at \(w\) and define
 \[
@@ -223,9 +228,13 @@ condition by a relative one and \(d(L)\) by a ramification sum, with an
 error depending on the intermediate field. It requires Hypothesis RV.
 
 \begin{mainthm}[Strong orbifold Bombieri--Lang]\label{finite}
-Let \(P\) be big. Over every fixed finitely generated field of characteristic
-zero with a fixed model and exclusions as in Section~10, only finitely many
-points of \(U_R\) pass the height-one tests, including the horizontal tests.
+Fix a finitely generated field \(K\) of characteristic zero. Let \(X/K\)
+be geometrically integral with geometric snc boundary and \(P\) big.
+Each arithmetic label denotes a smooth divisor whose geometric components
+are pairwise disjoint and carry the same discount. For a fixed model and
+exclusions as in Section~10, only finitely many points of \(U_R(K)\)
+pass the height-one contact tests on these labels, including the
+horizontal tests.
 For \(D=\varnothing\) this includes all rational points of \(U_R\).
 On finite projective input one can compute a field-dependent proper closed
 set containing all passing points of \(X\setminus D\) and a finite list
@@ -384,11 +393,12 @@ marked only to contain the inverse support retains its old discount one.
 
 \section{The fractional quotient step}
 
-We work over \(\C\). The quotient inequality below is the case of one
-tensor factor of the orbifold positivity statement in
-\cite[Theorem~1.3]{CP}. We give the deduction for the precise lattice
-used here. In particular we can allow arbitrary auxiliary branching
-without charging it to the canonical class. We use three classical inputs.
+We work over \(\C\). The quotient inequality in Lemma~\ref{quotient}
+is the case of one tensor factor in the orbifold positivity theorem of
+Campana and P\u{a}un \cite[Theorem~1.3]{CP}. We give a proof for the
+precise lattice of Section~3.2 using only the following three classical
+inputs. In particular we explain why auxiliary branch divisors make
+no contribution to the canonical class.
 \begin{enumerate}
 \item Movable duality \cite{BDPP} tests pseudoeffectivity on complete
 intersections of ample divisors pushed forward from smooth birational
@@ -400,15 +410,18 @@ add under tensor products modulo torsion
 \item A saturated involutive subsheaf of the tangent bundle with strictly
 positive minimum slope for a movable class is algebraically integrable
 \cite[Theorem~1.1]{CP}.
-\item We use log weak positivity of direct images in the form of Campana
-\cite[Theorem~4.13]{Cam} and Fujino \cite[Theorem~1.1]{Fujino}. For a surjection
-\(h:W\to Y\) with connected fibres between smooth projective varieties,
-a horizontal rational snc boundary \(B'\) with coefficients in \([0,1]\)
-and sufficiently divisible \(m>0\), put
-\(\mathcal G=h_*\OO_W(m(K_{W/Y}+B'))\).
-For every ample \(A\) on \(Y\) and integer \(a>0\), some \(b>0\)
-makes \((\Sym^{ab}\mathcal G)^{**}\otimes\OO_Y(bA)\) generically
-generated by global sections.
+\item For log weak positivity we use Fujino \cite[Theorem~1.1]{Fujino}.
+Let \(h:W\to Y'\) be a surjection with connected fibres between smooth
+projective varieties and \(B'\) a horizontal rational snc boundary with
+coefficients in \([0,1]\). For an integer \(m>0\) with \(m(K_W+B')\)
+Cartier, put
+\(\mathcal G=h_*\OO_W(m(K_{W/Y'}+B'))\).
+For every ample \(A\) on \(Y'\) and integer \(a>0\), some \(b>0\)
+makes \((\Sym^{ab}\mathcal G)^{**}\otimes\OO_{Y'}(bA)\) generically
+generated by global sections. The snc pair is log canonical, so Fujino's
+theorem applies directly. The earlier theorem of Campana
+\cite[Theorem~4.13]{Cam} assumes a prepared fibration, with conditions
+on the discriminant and its inverse image distinct from \eqref{prep}.
 \end{enumerate}
 
 \subsection{A relative determinant}
@@ -497,8 +510,9 @@ primes the difference \(K_W+B'-p^*(K_V+B)\) is effective by the
 one-normal-pole estimate at exceptional primes and unramified base change
 at the others. Base canonical divisors restrict trivially.
 
-Fix \(m\) sufficiently divisible that the direct image in the third input
-has positive rank. Its evaluation in the indicated line is generically
+Choose \(m\) sufficiently divisible that \(m(K_W+B')\) is Cartier and
+the direct image in the third input has positive rank. Its evaluation
+in the indicated line is generically
 nonzero. Thus some global generator of the twisted reflexive symmetric
 power evaluates nontrivially and gives an effective representative of
 \[
@@ -794,14 +808,23 @@ Indeed monomials in the parameters give a basis in this degree over the
 stratum by \'etale flat base change. A change of equations multiplies
 each initial monomial by the corresponding restricted unit.
 
-Use the new row variables before \eqref{scale}, and let \(w\) be the
-weight in the single \(R_z\) row of a slot monomial. In a local frame of
-the line twist of \eqref{twist}, its coefficient must have weighted order
-at least \(sw-B(b)\). To see necessity, at a fixed initial order \(a\)
-the \(x^k\) become \(z^a\) times distinct monomials in the free \(v_i\).
-Indeed \(k_1\) is determined by \(a\) and the other exponents. Distinct
-slot monomials remain distinct after scaling. Hence the first offending
-coefficient cannot cancel. The same calculation gives sufficiency.
+Factor out the full local generator of the line twist in \eqref{twist},
+including all prescribed boundary zeros. Read coefficient orders in the
+\emph{unscaled} new-row basis, before \eqref{scale}. At the generic point
+of \(Z\) the zeros from marks outside \(I\) are units, and the remaining
+boundary factors supply \(z^{B(b)}\) up to a unit. A slot monomial of
+weight \(w\) in the \(R_z\) row therefore requires coefficient order
+at least \(sw-B(b)\). Indeed, at initial order \(a\) the \(x^k\) become
+\(z^a\) times distinct monomials in the free \(v_i\), since \(k_1\) is
+determined by \(a\) and the other exponents. Distinct slot monomials
+remain distinct after scaling, so the first offending term cannot cancel.
+The same calculation gives sufficiency.
+
+This criterion holds also where \(Z\) meets further marks. By
+\eqref{basegraded} the successive quotients of the weighted ideals are
+locally free on the integral face \(Z\). A nonzero initial coefficient
+in a stalk thus remains nonzero at the generic point. In particular no
+failure of the order bound can be supported only on a deeper stratum.
 
 It follows that the kernel of the test is coherent. Locally it is given
 by finitely many coefficient ideals with the indicated orders rounded
@@ -1353,8 +1376,22 @@ apply Section~7.2 on its prepared model with the weak rule there. Use a
 very ample line dominating \(g^*H\) by a generated difference. Restrict
 to the isomorphism open over \(Y\). An \(R\)-admissible map to \(X\)
 with image in \(Y\) meeting this open satisfies \eqref{slope} by
-lifting, weak comparison and descent in Section~2. Start with \(Y=X\),
-whose induced class equals or exceeds \(P\).
+lifting, weak comparison and descent in Section~2.
+
+To start with \(Y=X\), take a prepared model \(g:V\to X\). At a prime
+\(T\) of nonzero column \(a\), the pullback of a logarithmic volume
+form has at most one normal logarithmic pole. Thus the Jacobian order
+is at least \(\sum_i a_i-1\), giving
+\[
+ \operatorname{coeff}_T(K_V+B_g-g^*P)
+ \ge \sum_i a_i-1+1-R(a)-\sum_i a_i(1-c_i)
+ =\sum_i a_i c_i-R(a)\ge0 .
+\]
+Elsewhere the ordinary Jacobian is effective. Hence \(K_V+B_g\) is big
+because \(g^*P\) is big. The identity model need not be prepared.
+For \(I_W\) at a crossing with discounts \(2/5,3/5\), the individual
+rounded discounts sum to \(1/3+1/2=5/6\) while the sum of the columns
+passes.
 
 Repeat on the irreducible components of the missed closed locus in
 \(Y\), inducing each time from \(X\). Stop at points and components
@@ -1565,21 +1602,28 @@ algorithm for each indicated fixed regime. We have not extracted their
 values as a function of the dimension and coefficient set. Existence
 separately in each regime gives neither a uniform program nor an
 undecidability result. The two reductions themselves are uniform.
-On surfaces all required decisions use just \(2g-2+\deg\Theta\),
-so an oracle interface for higher dimensions may omit surfaces.
+The exceptional-locus oracle \(\Exc_{\le n}\) may omit surface inputs.
+Computing \(E_R\) on a surface requires only curve queries, decided by
+the sign of \(2g-2+\deg\Theta\). Computing \(E_R\) on a threefold can
+still require surface log-bigness queries to \(\BigD_{<n}\).
 This proves Theorem~\ref{compute}.
 
 \section{Bounded-degree heights and failed contacts}
 
 \subsection{Local accounting}
 
-Let \(K\) be a number field and \(X/K\) geometrically integral.
-Take \(D_i,H\) defined over \(K\), allowing disjoint conjugate smooth
-components of equal weight to share a label. Fix a proper model with
-horizontal Cartier equations on a good open and a finite set \(S\)
-containing infinity. We may add finitely many bad places to \(S\)
-in estimates below. For \(L\supseteq K(x)\), extend by properness over
-each remaining valuation ring. Use integral valuations
+Let \(K\) be a number field and \(X/K\) geometrically integral with
+geometric snc boundary. Take \(H\) and the arithmetic labels \(D_i\)
+over \(K\). Each \(D_i\) is smooth with pairwise disjoint geometric
+components of common discount \(c_i\). Form \(E_R\) using the individual
+geometric components. Fix a proper model with horizontal Cartier
+equations for the labels and a finite set \(S\) containing infinity.
+Use these equations for the height-one tests. After splitting, the
+intersections within a label have closed images by properness and miss
+the generic fibre. Thus we can preserve disjointness on a good open by
+adding finitely many places to
+\(S\) for the estimates. For \(L\supseteq K(x)\), extend by properness
+over each remaining valuation ring. Use integral valuations
 \(a_{iw}=\ord_w D_i(x)\) and the weights \(n_w\) in the introduction.
 Write \(N_i=\sum_{w\notin S_L}n_w a_{iw}\), and count the union once
 in \(N^{(1)}_L\). At a passing point,
@@ -1587,14 +1631,20 @@ in \(N^{(1)}_L\). At a passing point,
  N^{(1)}_L(D,x)=\sum_{w\notin S_L}n_w\ind_{\{a_w\ne0\}}
        \le\sum_i c_i N_i\le \sum_i c_i h_{D_i}(x)+O(1).
 \end{equation}
-For the componentwise rule even the sum of the component truncated
+At a componentwise passing point even the sum of component truncated
 counts satisfies this bound. For \(W\) it is essential to count the
-union. At an arbitrary point off \(D\), the first inequality holds
-with \(D_{R,L}(x)\) added on the right, since
-\(R(a)\le\sum c_i a_i\) for \(a\ne0\).
+union. At an arbitrary point off \(D\) the defect bound is for the
+\emph{union} truncated count
+\[
+ N^{(1)}_L(D,x)\le\sum_i c_i N_i+D_{R,L}(x),
+\]
+since \(R(a)\le\sum_i c_i a_i\) for \(a\ne0\). With orders \((1,1)\)
+and discounts \((1/2,1/2)\), the component counts sum to two in units
+of \(n_w\), while the weighted sum plus the \(C\)-defect is only
+\(1+1/2=3/2\).
 
-For the last inequality the omitted proximity must be bounded
-\emph{below}. Use the height conventions of \cite{HS} and
+For the height comparison in \eqref{local} the omitted proximity must
+be bounded \emph{below}. Use the height conventions of \cite{HS} and
 \cite[\S\S2.4--2.5, Lemma~2.2]{OAI10}. Present
 \(\OO(D_i)=P_i-Q_i\) by generated bundles. Among the generators of
 \(P_i\) include the products of the canonical section with each generator
@@ -1647,6 +1697,8 @@ This gives a computable positive coefficient on the resulting open.
 
 \subsection{The exact open and a relative implication}
 
+Assume again that \(P=K_X+\Delta\) is big. By Theorem~\ref{geo},
+\(E_R\) is proper, so \(X\) itself belongs to the indexing set below.
 Use prepared models over the algebraic closure and set
 \[
  \tau_R=\inf_{\substack{\dim Y>0\\Y\not\subseteq E_R}}
@@ -1731,8 +1783,10 @@ arguments, the data at a node are defined over a fixed finite extension
  [K'(y):K']\le[K(x):K],\qquad
  [FK'(y):F]\le[K':K][FK(x):F].
 \]
-The contacts multiply by ramification indices. Since \(R(ea)\ge R(a)\)
-for \(e\ge1\), the normalized defect cannot increase on extension,
+At a centre above a good prime at most one geometric component of each
+label has positive order. Splitting thus only inserts zero entries after
+the label orders multiply by the ramification index \(e\). Since
+\(R(ea)\ge R(a)\) for \(e\ge1\), the normalized defect cannot increase on extension,
 by the local degree formula. Fixed extra exclusions change truncated
 bounds by \(O(1)\).
 
@@ -1791,22 +1845,35 @@ inferred from RV.
 \section{Strong orbifold Bombieri--Lang over finitely generated bases}
 
 Fix a finitely generated field \(K\) of characteristic zero and a finitely
-generated integral \(\Z\)-algebra \(A\) with fraction field \(K\). Use a
-proper model with labelled Cartier divisors over a common open of
-\(\Spec A\). Test \(x\in(X\setminus D)(K)\) over the discrete valuation
-ring at every height-one prime of a fixed normal open there, allowing a
-fixed finite set of further exclusions. In particular the tests include
-horizontal primes. They concern the generic point and do not require a
-global section.
+generated integral \(\Z\)-algebra \(A\) with fraction field \(K\). On the
+generic fibre \(X/K\) assume geometric integrality and geometric simple
+normal crossings for \(D\). Each arithmetic label \(D_i\) is a smooth
+divisor whose geometric components are pairwise disjoint and have the
+same discount \(c_i\). Different labels may intersect. Form \(E_R\)
+using the geometric components. On a proper model over a fixed normal
+open of \(\Spec A\), use the labelled Cartier equations to test
+\(x\in(X\setminus D)(K)\) at every height-one prime, including horizontal
+primes, outside a fixed finite set. Properness gives a centre over each
+discrete valuation ring. No global section is required.
 
 For an upper bound we may localize to a regular affine base, spread the
 data and remove the excluded primes. This only weakens the conditions.
 One can normalize and restrict to the regular locus for these rings.
-One may also split labels after a finite extension and localization.
-Normalization is finite, and the good height-one orders multiply by
-ramification indices. Points inject under this extension and the
-exceptional set commutes with it. The result applies separately to every
-fixed finitely generated extension with its own model.
+
+After a finite splitting extension take the finite normalization of the
+base. Spread each label as the sum of its geometric components. By
+properness the images of pairwise intersections within a label are
+closed and miss the generic point. Removing their images downstairs
+preserves disjointness on a fixed good open. If \(w\) lies over a tested
+height-one prime \(v\) and \(e=e(w/v)\), the orders of the split
+components of \(D_i\) at \(w\) sum to \(e a_i\), where \(a_i\) is the
+label order at \(v\).
+At each centre at most one summand is positive. Thus the new column is
+\(ea\) up to zero entries and permutation, with the discounts unchanged.
+Since \(R(ea)\ge R(a)\), passing persists under finite extension and
+splitting for all four rules. Points inject under extension and \(E_R\)
+commutes with it. The result applies separately to every fixed finitely
+generated extension with its own model.
 
 \begin{lemma}[Specialization]\label{specialize}
 Suppose a passing point extends as a section on a neighbourhood of a
@@ -1927,7 +1994,9 @@ Every point extends to a section over \(C\) by properness and regularity
 of the curve. The exceptional set of the total pair restricts to a
 proper closed subset of the generic fibre. Retain the dense set of
 points off this restriction. On their section curves all induced
-discounts above \(C^0\) are one by horizontal passing and separability.
+discounts above \(C^0\) are one. Indeed the horizontal tests pass,
+closed points split separably and the centre meets at most one
+branch of each label.
 Each missing geometric point costs at most one. Thus Theorem~\ref{geo}
 with a fixed embedding line \(H_Z\) gives all these sections \(\sigma\)
 a common degree bound \(M_0\), since
@@ -1969,7 +2038,8 @@ admissible and also makes the retained parameters pass over \(R_0\).
 The orders in these two assertions are taken in different valuation
 rings. A common coefficient ideal will compute both.
 
-Embed \(X\) projectively over \(k(C)\). For each mark take forms
+Embed \(X\) projectively over \(k(C)\). For each smooth label \(D_i\)
+on \(X\) take forms
 \(F_{i\alpha}\) of a common degree \(d_i\) generating its ideal sheaf
 on \(X\) after twisting by \(d_i\), using a sufficiently positive twist.
 Write projective coordinates of \(f\) as
@@ -1997,9 +2067,10 @@ Principalize them simultaneously with snc support. On the resulting
  \end{aligned}
 \end{equation}
 where \(T\) ranges over prime components. Retain every such mark,
-including those of coefficient zero. Smooth components over \(k\)
-split geometrically into disjoint components which may share a label.
-Equivalently one can split them after a finite extension. The factor
+including those of coefficient zero. Resolve over \(k\) so that each
+prime \(T\) is smooth. Its geometric components are disjoint and all
+have discount \(s_T\), since the orders in \eqref{coefficients} are
+constant on conjugates. Thus \(T\) is itself an allowed label. The factor
 \(d_i\) in \eqref{coefficients} is essential. A common uniformizer in
 all coordinates contributes two orders to every quadratic form.
 
@@ -2010,9 +2081,11 @@ the smallest parameter power, not all leading terms can cancel. The
 \(u_\nu\) remain independent over the residue field of \(T\) by
 geometric integrality of \(C\). The same applies to the lists for the
 forms. Removing the common projective scaling therefore gives the
-column of \eqref{coefficients}, also after geometric splitting. In a
-primitive projective frame over the valuation ring the forms generate
-the ideal, so this is exactly the contact column of \(f\).
+column of \eqref{coefficients}. In a primitive projective frame over
+the valuation ring the forms generate the ideal, so this is exactly the
+contact column of \(f\). After geometric splitting a centre meets at
+most one branch of each \(D_i\), so the same calculation gives the
+branch orders with the other entries zero.
 
 \paragraph{Moving columns.}
 Over algebraically closed constants close a contact prime at generic
@@ -2034,8 +2107,8 @@ and properness. The remaining finite \'etale supports are surjective.
 A failing moving column would now give a failing geometric contact on
 \(C^0\) for every retained parameter, contrary to density of the passing
 ones. A closed point of \(C^0\) splits separably without multiplying the
-orders. Thus every moving column passes, as required for source discount
-one.
+orders, and disjointness within each label persists over \(C^0\).
+Thus every moving column passes, as required for source discount one.
 
 After further extension of the generic time field the prime components
 retain their multiplicities by geometric reducedness in characteristic
@@ -2046,6 +2119,8 @@ all divisors with source boundary \eqref{coefficients}.
 \paragraph{Arithmetic columns.}
 Spread the ideals, principalizations, snc marks, divisor identities and
 ideal generators over a localization of \(R_0\) and the good curve open.
+As at the start of this section, preserve disjointness within each
+target label and each parameter label by properness.
 Each finite independent list of curve functions remains independent
 over every geometric residue field after one localization. To see this,
 clear poles by a fixed effective divisor on the smooth projective curve,
@@ -2110,8 +2185,10 @@ Suppose now that infinitely many passing points for \(R\) lie in \(U_R\).
 Their closure has a positive-dimensional component \(Y\) meeting \(U_R\)
 on which they are dense. We may extend the field finitely for a geometric
 component, resolution and splitting, retaining density on a chosen
-component and spreading the tests. Lift on the isomorphism open to a
-prepared resolution of \(Y\). The induced pair is big by definition.
+component. On a common good open the disjoint branches of each label
+carry the original discount, so the ramification calculation above
+preserves passing for \(R\). Lift on the isomorphism open to a prepared
+resolution of \(Y\). The induced pair is big by definition.
 At every height-one prime on a fixed localization, properness and
 Lemma~\ref{compare} give weak passing for the lifts. This requires only
 extension over each discrete valuation ring and the finitely many
@@ -2151,9 +2228,11 @@ sections the computed curve coefficient gives \(M_0\), so construct the
 \emph{entire} finite type space of sections of these degrees.
 \item Decompose into locally closed irreducible pieces, working on dense
 smooth opens and treating their complements in smaller dimension. Split
-geometric components after finite extensions of \(k\) as needed. The
-passing parameters remain passing on the extended good models after
-localization by the valuation formula. Take conjugate unions of the
+geometric components after finite extensions of \(k\) as needed. Whenever
+a target or parameter label splits, remove the closed images of the
+intersections of its distinct branches. At each remaining centre
+the unique positive branch order, if any, is the ramification index
+times the label order, so passing persists. Take conjugate unions of the
 resulting proper cuts. Geometric integrality of \(X\) preserves properness.
 \item On a piece of dimension \(r\), if generic evaluation is nondominant,
 include the closure of its image at generic time. This includes \(r=0\).
@@ -2196,12 +2275,25 @@ each surviving point clear denominators to obtain a section avoiding the
 marks on a principal open. Only height-one primes over its nonzero
 defining element remain. They are minimal primes of the principal ideal
 by the principal ideal theorem and are computable by ideal decomposition
-over the integers. Equivalently, compute the horizontal decomposition
-over the rationals, spread it away from finitely many rational primes
-by clearing radical identities, and decompose over the remaining finite
-fields, retaining height-one components. At each nonexcluded discrete
-valuation ring take primitive homogeneous coordinates, choose a model
-chart at the reduction and evaluate the Cartier orders. For nonzero
+over the integers.
+
+Alternatively, write \(f\in A\) for the defining element and compute the
+minimal primes of \((f)\) in \(A\otimes\Q\). Contract each horizontal
+prime to \(A\) by saturation. Indeed, in a polynomial presentation take
+a monic Gr\"obner basis of its inverse image over \(\Q\). After inverting
+a common denominator \(N\), division by this basis computes membership
+over \(\Z[1/N]\), so saturating the cleared generators by \(N\) gives
+the contraction. Let \(J\) be the intersection of these contractions,
+with empty intersection \(A\). Enlarge \(N\) by clearing denominators
+in identities witnessing \(f\in J\) and \(J^m\subseteq(f)\) over \(\Q\)
+for some \(m>0\). Thus \(\sqrt{(f)}=J\) in \(A[1/N]\). For each rational
+prime \(p\mid N\), compute the minimal primes of \((\bar f)\) in
+\(A/pA\) and retain precisely those whose inverse images have height
+one in the original ring \(A\).
+
+At each nonexcluded discrete valuation ring take primitive homogeneous
+coordinates, choose a model chart at the reduction and evaluate the
+original labelled Cartier equations. For nonzero
 elements, successive membership in localized prime powers is decidable
 by ideal quotients and terminates at the first failure. This tests the
 original base even if the containment algorithm localized further.
@@ -2247,6 +2339,23 @@ The conic lies in \(E_C\) and is not contained in \(E_{I_C}\).
 Indeed any proper irreducible subvariety containing its generic point
 must equal the conic. The identical point tests thus have different
 intrinsic loci.
+
+\begin{remark}[Crossing conjugates]
+In \(\PP^2_{\Q}\) give the ten lines
+\(x-iz\pm\sqrt{2}\,b_i y=0\), \(1\le i\le5\), discount \(1/2\).
+Choose nonzero integers \(b_i\) so that no three lines concur.
+This is possible since a conjugate pair meets on
+\(y=0\) away from all other lines, and concurrence for three distinct
+indices imposes a nontrivial linear equation on the \(b_i\).
+The ambient log canonical degree is two. On \(y=0\) the five columns
+\((1,1)\) give induced degree \(-2+5/2=1/2\) for both \(C\) and \(I_C\).
+As in the conic example, the geometric open therefore omits only finitely
+many points of this line. Yet the product equation of each conjugate
+pair takes the value \((r-i)^2\) at \([r:0:1]\). Every integer \(r\)
+outside the five marks passes all five aggregate tests on a fixed good
+localization of \(\Z\). Grouping crossing conjugates would thus destroy
+finiteness on the geometric open.
+\end{remark}
 
 \paragraph{Horizontal primes.}
 On \((\PP^1)^n\) mark \(0,1,\infty\) on each factor with infinite
@@ -2306,19 +2415,28 @@ ranges, elementary helpers, encoding and control predicates. For example,
 one calculation expands the nonlinear Witt substitutions and reduces
 the matrix of forbidden coefficients over the prime field. The other
 counts exponents allowed by the single normal weight. They agree on
-252 charts. In the energy-24 example at \(p=3\), changing the pivot
+252 combinations of chart and budget data, with 21 choices of discount
+and budget for each of 12 tuples \((p,t,b_1,b_2)\).
+In the energy-24 example at \(p=3\), changing the pivot
 exponent from one to three while keeping the second exponent two
 reduces the polar rank from \(45\) to \(13\) at discount one and budget
 zero. This illustrates the need for the prime restriction.
 
-Other comparisons cover contact inequalities and subdivision, ghost
-coordinates and invariant derivatives, face costs and simplex moments,
-projective content, tower counts, tame multiplicities, tangent minors
-and double-cover intersections. The program also tests 98 distinct
-named negative controls. These are finite algebraic and combinatorial
-checks. They give no formal verification of the geometric or arithmetic
-theorems, the asymptotic estimates or the external inputs, and do not
-implement the general algorithms of Sections~8 and~10.
+The two searches on 75 subdivision nodes stop at the first witness on
+each of 25 failing nodes and exhaust the necessary range on the 50
+terminal charts. Other comparisons cover 3,969 contact cases, 3,328
+Witt powers, 604 monomials for invariant derivatives, 240 face costs,
+84 simplex moments, 1,188 projective content calculations, 720 tower
+cases, 135 tame corrections and 165 tangent minors. In
+210 numerical ruled-surface intersection tests the program compares
+the canonical square in two bases. It constructs no branch sections
+or double covers.
+
+The program also tests 98 distinct named negative controls. These finite
+algebraic and combinatorial checks give no formal verification of the
+geometric or arithmetic theorems, the asymptotic estimates or the
+external inputs, and do not implement the general algorithms of
+Sections~8 and~10.
 
 \section*{Author contributions and use of AI}
 
